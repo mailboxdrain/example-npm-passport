@@ -1,0 +1,29 @@
+const passport = require('passport');
+const { Strategy: JwtStrategy, ExtractJwt } = require('passport-jwt');
+const config = require('./config');
+
+// In-memory user store (replace with database in production)
+const users = [];
+
+const options = {
+  jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+  secretOrKey: config.jwtSecret
+};
+
+passport.use(
+  new JwtStrategy(options, async (payload, done) => {
+    try {
+      const user = users.find(u => u.id === payload.id);
+
+      if (user) {
+        return done(null, user);
+      }
+
+      return done(null, false);
+    } catch (error) {
+      return done(error, false);
+    }
+  })
+);
+
+module.exports = { passport, users };

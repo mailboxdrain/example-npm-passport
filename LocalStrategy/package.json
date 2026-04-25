@@ -1,0 +1,23 @@
+{
+  "name": "v001",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/session": "^11.1.0",
+    "bcryptjs": "^3.0.2",
+    "fastify": "^5.6.1",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
+  }
+}
